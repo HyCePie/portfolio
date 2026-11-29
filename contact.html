@@ -4,9 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact opnemen | Daniel Belozertsev</title>
-    <meta name="description" content="Neem contact op met mij voor vragen of informatie. Bekijk mijn contactgegevens en gebruik het contactformulier.">
+    <meta name="description" content="Neem contact op met Daniel Belozertsev en bekijk de interactieve kaart van het centrum van Nijlen.">
     <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin="" defer></script>
+    <script src="js/contact-kaart.js" defer></script>
+    <script src="js/menu.js" defer></script>
 </head>
 <body>
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Ga naar de inhoud</a>
@@ -14,14 +22,15 @@
 
 <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between">
 
-    <input type="checkbox" id="menu-toggle" class="peer sr-only">
-
     <a href="index.html"
        class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
        aria-label="Home">DB</a>
 
-    <label for="menu-toggle"
-           class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 md:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-700">
+    <button type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="hoofdnavigatie"
+            class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden">
         <svg xmlns="http://www.w3.org/2000/svg"
              viewBox="0 0 24 24"
              fill="none"
@@ -32,9 +41,11 @@
             <path d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
         <span class="sr-only">Menu openen of sluiten</span>
-    </label>
+    </button>
 
-    <nav class="col-span-2 hidden peer-checked:block md:col-span-1 md:block md:ml-auto">
+    <nav id="hoofdnavigatie"
+         aria-label="Hoofdnavigatie"
+         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block">
         <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
             <li>
                 <a href="index.html"
@@ -49,15 +60,13 @@
                 </a>
             </li>
             <li>
-                <a href="contact.html"
-                   aria-current="page"
+                <a href="contact.html" aria-current="page"
                    class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
                     Contact
                 </a>
             </li>
         </ul>
     </nav>
-
 </header>
         <div class="grid grid-cols-1 gap-8 py-8 lg:grid-cols-3">
 
@@ -156,6 +165,14 @@
 
                 </section>
 
+                <section class="flex flex-col gap-3 py-6">
+                    <h2 class="text-xl font-bold">Mijn regio</h2>
+                    <div id="contact-kaart"
+                         class="relative z-0 h-72 w-full rounded-lg border border-gray-200"
+                         aria-label="Kaart van Nijlen"></div>
+                </section>
+
+
                 <section class="flex flex-col gap-4">
 
                     <h2 class="text-xl font-bold">
@@ -184,25 +201,6 @@
                                 danielbeloz.08@gmail.com
                             </p>
                         </a>
-
-                        <div class="flex flex-col gap-2 border border-gray-200 p-3">
-
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.8"
-                                 class="h-6 w-6"
-                                 aria-hidden="true">
-                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                                <circle cx="12" cy="10" r="2.5"/>
-                            </svg>
-
-                            <h3 class="font-bold">Locatie</h3>
-
-                            <p class="text-sm">Antwerpen, België</p>
-                        </div>
-
                     </div>
                 </section>
 
@@ -223,7 +221,7 @@
                     <p class="text-sm">STUDENT SNB</p>
 
                     <p>
-                        Student met interesse in netwerken, IT, computernetwerken, hardware en cybersecurity.
+                        Ik ben een gemotiveerde student die graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken.
                     </p>
 
                 </section>
@@ -238,9 +236,6 @@
                         </li>
                         <li>
                             <a href="portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Mijn projecten</a>
-                        </li>
-                        <li>
-                            <a href="index.html#vaardigheden" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Vaardigheden</a>
                         </li>
                     </ul>
 

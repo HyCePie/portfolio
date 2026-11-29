@@ -18,10 +18,16 @@ body {
     background-color: #F5F7FA;
     color: #0B1020;
 }
-
 body > div.max-w-6xl {
     width: 100%;
     max-width: none;
     padding-left: clamp(1rem, 3vw, 3rem);
     padding-right: clamp(1rem, 3vw, 3rem);
+}
+
+#contact-kaart {
+    width: 100%;
+    height: 18rem;
+    position: relative;
+    z-index: 0;
 }

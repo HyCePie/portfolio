@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 4 | Daniel Belozertsev</title>
+    <meta name="description" content="Projectpagina 4 van Daniel Belozertsev. De nieuwste projecten komen weldra online.">
+    <link rel="stylesheet" href="../css/tailwind.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/menu.js" defer></script>
+</head>
+<body>
+    <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Ga naar de inhoud</a>
+    <div class="max-w-6xl mx-auto px-4">
+        <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between">
+
+    <a href="../index.html"
+       class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+       aria-label="Home">DB</a>
+
+    <button type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="hoofdnavigatie"
+            class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             class="h-5 w-5"
+             aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <span class="sr-only">Menu openen of sluiten</span>
+    </button>
+
+    <nav id="hoofdnavigatie"
+         aria-label="Hoofdnavigatie"
+         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block">
+        <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
+            <li>
+                <a href="../index.html"
+                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                    Home
+                </a>
+            </li>
+            <li class="relative">
+                <div class="flex items-center">
+                    <a href="../portfolio.html"
+                       class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                        Portfolio
+                    </a>
+                    <button type="button"
+                            id="projecten-toggle"
+                            aria-expanded="false"
+                            aria-controls="projecten-submenu"
+                            aria-label="Projecten tonen of verbergen"
+                            class="rounded px-2 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             class="h-4 w-4"
+                             aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                <ul id="projecten-submenu"
+                    hidden
+                    class="hidden mt-1 flex flex-col gap-1 border-l border-gray-200 pl-3 md:absolute md:left-0 md:top-full md:z-10 md:min-w-56 md:border md:bg-white md:p-2">
+                    <li>
+                        <a href="project-webwiz.html"
+                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            WebWiz-opdracht
+                        </a>
+                    </li>
+                    <li>
+                        <a href="project-2.html"
+                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            Project 2
+                        </a>
+                    </li>
+                    <li>
+                        <a href="project-3.html"
+                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            Project 3
+                        </a>
+                    </li>
+                    <li>
+                        <a href="project-4.html" aria-current="page"
+                           class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            Project 4
+                        </a>
+                    </li>
+                    <li>
+                        <a href="project-5.html"
+                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            Project 5
+                        </a>
+                    </li>
+                    <li>
+                        <a href="project-6.html"
+                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            Project 6
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="../contact.html"
+                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                    Contact
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+        <main id="inhoud" class="py-8">
+            <p class="mb-3 text-sm"><a href="../portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Portfolio</a> / Project 4</p>
+            <h1 class="mb-3 text-3xl font-bold tracking-tight md:text-4xl">Project 4</h1>
+            <p>De nieuwste projecten komen weldra online.</p>
+        </main>
+        <footer class="flex flex-col gap-2 border-t border-gray-200 py-4 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between">
+            <p>Daniel Belozertsev | <a href="../contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Contact</a></p>
+            <p>&copy; 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

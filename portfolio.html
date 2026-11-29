@@ -7,20 +7,23 @@
     <meta name="description" content="Ontdek mijn IT-projecten en vaardigheden op het gebied van computernetwerken, systeembeheer, hardware en cybersecurity.">
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/portfolio.js" defer></script>
+    <script src="js/menu.js" defer></script>
 </head>
 <body>
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Ga naar de inhoud</a>
     <div class="max-w-6xl mx-auto px-4"> 
 <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between">
 
-    <input type="checkbox" id="menu-toggle" class="peer sr-only">
-
     <a href="index.html"
        class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
        aria-label="Home">DB</a>
 
-    <label for="menu-toggle"
-           class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 md:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-700">
+    <button type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="hoofdnavigatie"
+            class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden">
         <svg xmlns="http://www.w3.org/2000/svg"
              viewBox="0 0 24 24"
              fill="none"
@@ -31,9 +34,11 @@
             <path d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
         <span class="sr-only">Menu openen of sluiten</span>
-    </label>
+    </button>
 
-    <nav class="col-span-2 hidden peer-checked:block md:col-span-1 md:block md:ml-auto">
+    <nav id="hoofdnavigatie"
+         aria-label="Hoofdnavigatie"
+         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block">
         <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
             <li>
                 <a href="index.html"
@@ -41,12 +46,13 @@
                     Home
                 </a>
             </li>
-            <li>
-                <a href="portfolio.html"
-                   aria-current="page"
-                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                    Portfolio
-                </a>
+            <li class="relative">
+                <div class="flex items-center">
+                    <a href="portfolio.html" aria-current="page"
+                       class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                        Portfolio
+                    </a>
+                </div>
             </li>
             <li>
                 <a href="contact.html"
@@ -56,7 +62,6 @@
             </li>
         </ul>
     </nav>
-
 </header>
 
         <div class="grid grid-cols-1 gap-8 py-8 lg:grid-cols-3">
@@ -75,99 +80,25 @@
                     </p>
                 </section>
 
-                <section class="grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-3">
+                <section class="py-6">
+                    <p id="projecten-melding" role="status" aria-live="polite">Even geduld…</p>
+                    <p id="projecten-leeg" class="hidden" role="status">Er zijn momenteel geen projecten beschikbaar.</p>
+                    <p id="projecten-fout" class="hidden" role="alert">De projecten konden niet worden opgehaald. Probeer het later opnieuw.</p>
+                    <div id="projecten-lijst" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+                </section>
 
+                <template id="project-template">
                     <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <a href="project.html" class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            <img src="images/project.png"
-                                 alt="Afbeelding van project 1"
-                                 width="600"
-                                 height="400"
-                                 class="aspect-video w-full object-cover">
+                        <a class="project-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            <img class="project-afbeelding aspect-video w-full object-cover" width="600" height="400" src="" alt="">
                         </a>
-
-                        <h2 class="font-bold">Project 1</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 1.
-                        </p>
-
-                        <a href="project.html" class="underline hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                        <h2 class="project-titel font-bold"></h2>
+                        <p class="project-samenvatting text-sm"></p>
+                        <a class="project-link underline hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
                             Bekijk project →
                         </a>
                     </article>
-
-                    <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <img src="images/project.png"
-                             alt="Afbeelding van project 2"
-                             width="600"
-                             height="400"
-                             class="aspect-video w-full object-cover">
-
-                        <h2 class="font-bold">Project 2</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 2.
-                        </p>
-                    </article>
-
-                    <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <img src="images/project.png"
-                             alt="Afbeelding van project 3"
-                             width="600"
-                             height="400"
-                             class="aspect-video w-full object-cover">
-
-                        <h2 class="font-bold">Project 3</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 3.
-                        </p>
-                    </article>
-
-                    <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <img src="images/project.png"
-                             alt="Afbeelding van project 4"
-                             width="600"
-                             height="400"
-                             class="aspect-video w-full object-cover">
-
-                        <h2 class="font-bold">Project 4</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 4.
-                        </p>
-                    </article>
-
-                    <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <img src="images/project.png"
-                             alt="Afbeelding van project 5"
-                             width="600"
-                             height="400"
-                             class="aspect-video w-full object-cover">
-
-                        <h2 class="font-bold">Project 5</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 5.
-                        </p>
-                    </article>
-
-                    <article class="flex flex-col gap-2 border border-gray-200 p-3">
-                        <img src="images/project.png"
-                             alt="Afbeelding van project 6"
-                             width="600"
-                             height="400"
-                             class="aspect-video w-full object-cover">
-
-                        <h2 class="font-bold">Project 6</h2>
-
-                        <p class="text-sm">
-                            Voorbeeld info project 6.
-                        </p>
-                    </article>
-
-                </section>
+                </template>
 
             </main>
 
@@ -186,7 +117,7 @@
                     <p class="text-sm">STUDENT SNB</p>
 
                     <p>
-                        Student met interesse in netwerken, IT, computernetwerken, hardware en cybersecurity.
+                        Ik ben een gemotiveerde student die graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken.
                     </p>
 
                 </section>
