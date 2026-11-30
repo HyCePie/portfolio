@@ -46,69 +46,11 @@
                     Home
                 </a>
             </li>
-            <li class="relative">
-                <div class="flex items-center">
-                    <a href="../portfolio.html"
-                       class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                        Portfolio
-                    </a>
-                    <button type="button"
-                            id="projecten-toggle"
-                            aria-expanded="false"
-                            aria-controls="projecten-submenu"
-                            aria-label="Projecten tonen of verbergen"
-                            class="rounded px-2 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             class="h-4 w-4"
-                             aria-hidden="true">
-                            <path d="m6 9 6 6 6-6"/>
-                        </svg>
-                    </button>
-                </div>
-                <ul id="projecten-submenu"
-                    hidden
-                    class="hidden mt-1 flex flex-col gap-1 border-l border-gray-200 pl-3 md:absolute md:left-0 md:top-full md:z-10 md:min-w-56 md:border md:bg-white md:p-2">
-                    <li>
-                        <a href="project-webwiz.html" aria-current="page"
-                           class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            WebWiz-opdracht
-                        </a>
-                    </li>
-                    <li>
-                        <a href="project-2.html"
-                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            Project 2
-                        </a>
-                    </li>
-                    <li>
-                        <a href="project-3.html"
-                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            Project 3
-                        </a>
-                    </li>
-                    <li>
-                        <a href="project-4.html"
-                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            Project 4
-                        </a>
-                    </li>
-                    <li>
-                        <a href="project-5.html"
-                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            Project 5
-                        </a>
-                    </li>
-                    <li>
-                        <a href="project-6.html"
-                           class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                            Project 6
-                        </a>
-                    </li>
-                </ul>
+            <li>
+                <a href="../portfolio.html" aria-current="page"
+                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                    Portfolio
+                </a>
             </li>
             <li>
                 <a href="../contact.html"
@@ -124,7 +66,7 @@
 
             <main id="inhoud" class="lg:col-span-2">
 
-                <section class="grid grid-cols-1 gap-6 py-2 sm:grid-cols-2 sm:items-center">
+                <section class="flex flex-col gap-6 py-2">
                     <div class="flex flex-col gap-3">
                         <p class="text-sm">
                             <a href="../portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Portfolio</a> / WebWiz-opdracht
@@ -137,20 +79,18 @@
                         </p>
                     </div>
 
-                    <figure class="flex flex-col gap-2">
+                    <figure class="flex w-full flex-col gap-2">
                         <img src="../images/webwiz.jpeg"
                              alt="Overzicht van de WebWiz-opdracht in Packet Tracer"
                              width="1000"
                              height="700"
-                             class="aspect-video w-full object-cover">
+                             class="h-auto w-full rounded-lg object-contain">
                         <figcaption class="text-sm text-gray-500">
                             Overzicht van mijn uitgewerkte WebWiz-opdracht.
                         </figcaption>
                     </figure>
                 </section>
 
-                <section class="grid grid-cols-3 gap-3 py-8">
-                </section>
 </main>
 
             <aside class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
