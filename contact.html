@@ -15,60 +15,107 @@
             crossorigin="" defer></script>
     <script src="js/contact-kaart.js" defer></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/dark-mode.js" defer></script>
+    <link rel="icon" type="image/svg" href="images/logo.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+    <meta name="theme-color" content="#0B1020">
 </head>
-<body>
-    <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Ga naar de inhoud</a>
+<body class="dark:bg-gray-900 dark:text-gray-100">
+    <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus:bg-gray-600 dark:focus:text-gray-100 dark:focus-visible:outline-blue-100">Ga naar de inhoud</a>
     <div class="max-w-6xl mx-auto px-4">      
 
-<header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between">
+<header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between dark:border-gray-600">
 
     <a href="index.html"
-       class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+       class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-300 dark:focus-visible:outline-blue-100"
        aria-label="Home">DB</a>
 
-    <button type="button"
-            id="menu-toggle"
-            aria-expanded="false"
-            aria-controls="hoofdnavigatie"
-            class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             class="h-5 w-5"
-             aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <span class="sr-only">Menu openen of sluiten</span>
-    </button>
+    <div class="flex items-center justify-self-end gap-2 md:order-3">
+        <button type="button"
+                id="modus-knop"
+                aria-label="Wissel tussen lichte en donkere modus"
+                class="flex h-10 w-10 items-center justify-center cursor-pointer rounded border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100">
+            <svg id="maan-icoon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 class="h-5 w-5"
+                 aria-hidden="true">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>
+            </svg>
+            <svg id="zon-icoon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 class="hidden h-5 w-5"
+                 aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            </svg>
+        </button>
+
+        <button type="button"
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="hoofdnavigatie"
+                class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden dark:border-gray-600 dark:focus-visible:outline-blue-100">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 class="h-5 w-5"
+                 aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span class="sr-only">Menu openen of sluiten</span>
+        </button>
+    </div>
 
     <nav id="hoofdnavigatie"
          aria-label="Hoofdnavigatie"
-         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block">
+         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block md:order-2">
         <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
             <li>
                 <a href="index.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Home
                 </a>
             </li>
-            <li>
+                        <li class="portfolio-menu">
                 <a href="portfolio.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Portfolio
                 </a>
+                <ul class="portfolio-dropdown" aria-label="Projectpagina's">
+                    <li><a href="projecten/project-webwiz.html">WebWiz-opdracht</a></li>
+                    <li><a href="projecten/project-2.html">Project 2</a></li>
+                    <li><a href="projecten/project-3.html">Project 3</a></li>
+                    <li><a href="projecten/project-4.html">Project 4</a></li>
+                    <li><a href="projecten/project-5.html">Project 5</a></li>
+                    <li><a href="projecten/project-6.html">Project 6</a></li>
+                </ul>
             </li>
             <li>
                 <a href="contact.html" aria-current="page"
-                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100">
                     Contact
                 </a>
             </li>
         </ul>
     </nav>
 </header>
-        <div class="grid grid-cols-1 gap-8 py-8 lg:grid-cols-3">
+        <div class="grid grid-cols-1 items-start gap-8 py-8 lg:grid-cols-3">
 
             <main id="inhoud" class="lg:col-span-2">
 
@@ -84,7 +131,7 @@
                         of wil je meer informatie? Stuur gerust een bericht.
                     </p>
 
-                    <p class="text-sm text-gray-600">Velden met een <span class="text-red-700" aria-hidden="true">*</span> zijn verplicht.</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Velden met een <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span> zijn verplicht.</p>
                 </section>
 
                 <section class="py-6">
@@ -92,9 +139,9 @@
                     <form action="#" method="get" class="flex w-full max-w-2xl flex-col gap-4">
 
                         <div class="flex flex-col gap-2">
-                            <label for="naam">Naam <span class="text-red-700" aria-hidden="true">*</span></label>
+                            <label for="naam">Naam <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span></label>
                             <input
-                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100"
                                 type="text"
                                 id="naam"
                                 name="naam"
@@ -104,9 +151,9 @@
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label for="email">E-mailadres <span class="text-red-700" aria-hidden="true">*</span></label>
+                            <label for="email">E-mailadres <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span></label>
                             <input
-                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 user-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 user-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:user-invalid:border-red-400 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100"
                                 type="email"
                                 id="email"
                                 name="email"
@@ -114,14 +161,14 @@
                                 aria-describedby="email-hulp email-fout"
                                 placeholder="Je e-mailadres"
                                 required>
-                            <p id="email-hulp" class="mt-1 text-sm text-gray-600">Vul een e-mailadres in zoals naam@voorbeeld.be.</p>
-                            <p id="email-fout" class="mt-1 hidden text-sm text-red-700 peer-user-invalid:block">Dit e-mailadres klopt niet. Vul het in zoals naam@voorbeeld.be.</p>
+                            <p id="email-hulp" class="mt-1 text-sm text-gray-600 dark:text-gray-300">Vul een e-mailadres in zoals naam@voorbeeld.be.</p>
+                            <p id="email-fout" class="mt-1 hidden text-sm text-red-700 peer-user-invalid:block dark:text-red-400">Dit e-mailadres klopt niet. Vul het in zoals naam@voorbeeld.be.</p>
                         </div>
 
                         <div class="flex flex-col gap-2">
                             <label for="onderwerp">Onderwerp</label>
                             <input
-                                class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                                class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100"
                                 type="text"
                                 id="onderwerp"
                                 name="onderwerp"
@@ -129,9 +176,9 @@
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label for="bericht">Bericht <span class="text-red-700" aria-hidden="true">*</span></label>
+                            <label for="bericht">Bericht <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span></label>
                             <textarea
-                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 user-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                                class="peer w-full rounded-lg border border-gray-400 bg-white px-3 py-2 user-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:user-invalid:border-red-400 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100"
                                 id="bericht"
                                 name="bericht"
                                 rows="5"
@@ -139,12 +186,12 @@
                                 aria-describedby="bericht-hulp bericht-fout"
                                 placeholder="Typ hier je bericht..."
                                 required></textarea>
-                            <p id="bericht-hulp" class="mt-1 text-sm text-gray-600">Schrijf minstens tien tekens.</p>
-                            <p id="bericht-fout" class="mt-1 hidden text-sm text-red-700 peer-user-invalid:block">Je bericht is te kort. Schrijf minstens tien tekens.</p>
+                            <p id="bericht-hulp" class="mt-1 text-sm text-gray-600 dark:text-gray-300">Schrijf minstens tien tekens.</p>
+                            <p id="bericht-fout" class="mt-1 hidden text-sm text-red-700 peer-user-invalid:block dark:text-red-400">Je bericht is te kort. Schrijf minstens tien tekens.</p>
                         </div>
 
                         <button
-                            class="flex items-center justify-center gap-2 bg-gray-900 px-4 py-3 text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                            class="flex items-center justify-center gap-2 bg-gray-900 px-4 py-3 text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300 dark:focus-visible:outline-blue-100"
                             type="submit">
 
                             <svg xmlns="http://www.w3.org/2000/svg"
@@ -168,7 +215,7 @@
                 <section class="flex flex-col gap-3 py-6">
                     <h2 class="text-xl font-bold">Mijn regio</h2>
                     <div id="contact-kaart"
-                         class="relative z-0 h-72 w-full rounded-lg border border-gray-200"
+                         class="relative z-0 h-72 w-full rounded-lg border border-gray-200 dark:border-gray-600"
                          aria-label="Kaart van Nijlen"></div>
                 </section>
 
@@ -182,7 +229,7 @@
                     <div class="grid grid-cols-2 gap-3">
 
                         <a href="mailto:danielbeloz.08@gmail.com"
-                           class="flex flex-col gap-2 border border-gray-200 p-3 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                           class="flex flex-col gap-2 border border-gray-200 p-3 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100 dark:bg-gray-600">
 
                             <svg xmlns="http://www.w3.org/2000/svg"
                                  viewBox="0 0 24 24"
@@ -206,11 +253,11 @@
 
             </main>
 
-            <aside class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <aside class="grid grid-cols-1 gap-6 self-start">
 
                 <section class="flex flex-col gap-3">
 
-                    <img src="images/portret.jpg"
+                    <img src="images/portret.webp"
                          alt="Portret van Daniel Belozertsev"
                          width="300"
                          height="300"
@@ -221,7 +268,7 @@
                     <p class="text-sm">STUDENT SNB</p>
 
                     <p>
-                        Ik ben een gemotiveerde student die graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken.
+                        Ik ben een gemotiveerde student die graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken. Met mijn opleiding wil ik mijn kennis verder uitbreiden en stap voor stap meer ervaring opdoen binnen de IT-sector. graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken.
                     </p>
 
                 </section>
@@ -232,10 +279,10 @@
 
                     <ul class="flex flex-col gap-3">
                         <li>
-                            <a href="index.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Home</a>
+                            <a href="index.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Home</a>
                         </li>
                         <li>
-                            <a href="portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Mijn projecten</a>
+                            <a href="portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Mijn projecten</a>
                         </li>
                     </ul>
 
@@ -245,8 +292,8 @@
 
         </div>
 
-        <footer class="flex flex-col gap-2 border-t border-gray-200 py-4 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between">
-            <p>Daniel Belozertsev | <a href="contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Contact</a></p>
+        <footer class="flex flex-col gap-2 border-t border-gray-200 py-4 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between dark:border-gray-600 dark:text-gray-300">
+            <p>Daniel Belozertsev | <a href="contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Contact</a></p>
             <p>&copy; 2026</p>
         </footer>
 
