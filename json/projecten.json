@@ -5,42 +5,48 @@
             "samenvatting": "Voor deze schoolopdracht heb ik de netwerkopstelling voor WebWiz uitgewerkt in Packet Tracer.",
             "afbeelding": "images/webwiz.webp",
             "alt": "Overzicht van mijn WebWiz-project in Packet Tracer",
-            "link": "projecten/project-webwiz.html"
+            "link": "projecten/project-webwiz.html",
+            "afbeeldingDonker": "images/webwiz.webp"
         },
         {
             "titel": "Project 2",
             "samenvatting": "De nieuwste projecten komen weldra online.",
-            "afbeelding": "images/coming-soon.webp",
+            "afbeelding": "images/coming-soon-light.svg",
             "alt": "Afbeelding voor project 2 dat binnenkort beschikbaar komt",
-            "link": "projecten/project-2.html"
+            "link": "projecten/project-2.html",
+            "afbeeldingDonker": "images/coming-soon-dark.svg"
         },
         {
             "titel": "Project 3",
             "samenvatting": "De nieuwste projecten komen weldra online.",
-            "afbeelding": "images/coming-soon.webp",
+            "afbeelding": "images/coming-soon-light.svg",
             "alt": "Afbeelding voor project 3 dat binnenkort beschikbaar komt",
-            "link": "projecten/project-3.html"
+            "link": "projecten/project-3.html",
+            "afbeeldingDonker": "images/coming-soon-dark.svg"
         },
         {
             "titel": "Project 4",
             "samenvatting": "De nieuwste projecten komen weldra online.",
-            "afbeelding": "images/coming-soon.webp",
+            "afbeelding": "images/coming-soon-light.svg",
             "alt": "Afbeelding voor project 4 dat binnenkort beschikbaar komt",
-            "link": "projecten/project-4.html"
+            "link": "projecten/project-4.html",
+            "afbeeldingDonker": "images/coming-soon-dark.svg"
         },
         {
             "titel": "Project 5",
             "samenvatting": "De nieuwste projecten komen weldra online.",
-            "afbeelding": "images/coming-soon.webp",
+            "afbeelding": "images/coming-soon-light.svg",
             "alt": "Afbeelding voor project 5 dat binnenkort beschikbaar komt",
-            "link": "projecten/project-5.html"
+            "link": "projecten/project-5.html",
+            "afbeeldingDonker": "images/coming-soon-dark.svg"
         },
         {
             "titel": "Project 6",
             "samenvatting": "De nieuwste projecten komen weldra online.",
-            "afbeelding": "images/coming-soon.webp",
+            "afbeelding": "images/coming-soon-light.svg",
             "alt": "Afbeelding voor project 6 dat binnenkort beschikbaar komt",
-            "link": "projecten/project-6.html"
+            "link": "projecten/project-6.html",
+            "afbeeldingDonker": "images/coming-soon-dark.svg"
         }
     ]
 }

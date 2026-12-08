@@ -106,3 +106,52 @@ html.dark .portfolio-dropdown a:focus-visible {
 html.dark .portfolio-dropdown a:focus-visible {
     outline-color: #93C5FD;
 }
+
+
+.site-brand-link {
+    display: inline-flex;
+    width: 5rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #0B1020;
+}
+
+html.dark .site-brand-link {
+    border-color: #CCD5E1;
+}
+
+.site-brand-logo {
+    display: block;
+    width: 4.65rem;
+    height: 2.35rem;
+    max-width: none;
+    object-fit: contain;
+}
+
+.site-brand-logo-dark,
+.skill-icon-dark,
+.coming-soon-dark,
+.project-afbeelding-dark {
+    display: none;
+}
+
+html.dark .site-brand-logo-light,
+html.dark .skill-icon-light,
+html.dark .coming-soon-light,
+html.dark .project-afbeelding-light {
+    display: none;
+}
+
+html.dark .site-brand-logo-dark,
+html.dark .skill-icon-dark,
+html.dark .coming-soon-dark,
+html.dark .project-afbeelding-dark {
+    display: block;
+}
+
+.skill-icon-light,
+.skill-icon-dark {
+    object-fit: contain;
+}

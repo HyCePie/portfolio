@@ -22,8 +22,11 @@
 <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between dark:border-gray-600">
 
     <a href="index.html"
-       class="border border-gray-900 px-2 py-1 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-300 dark:focus-visible:outline-blue-100"
-       aria-label="Home">DB</a>
+       class="site-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100"
+       aria-label="Home">
+        <img src="images/logo-header-light.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-light">
+        <img src="images/logo-header-dark.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-dark">
+    </a>
 
     <div class="flex items-center justify-self-end gap-2 md:order-3">
         <button type="button"
@@ -135,7 +138,8 @@
                 <template id="project-template">
                     <article class="flex flex-col gap-2 border border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-600">
                         <a class="project-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">
-                            <img class="project-afbeelding aspect-video w-full object-cover" width="600" height="400" src="" alt="">
+                            <img class="project-afbeelding-light aspect-video w-full object-cover" width="600" height="400" src="" alt="">
+                            <img class="project-afbeelding-dark aspect-video w-full object-cover" width="600" height="400" src="" alt="">
                         </a>
                         <h2 class="project-titel font-bold"></h2>
                         <p class="project-samenvatting text-sm"></p>
@@ -168,51 +172,11 @@
                 </section>
 
                 <section class="flex flex-col gap-3">
-
-                    <h2 class="font-bold">Projectcategorieën</h2>
-
-                    <ul class="flex flex-col gap-3">
-                        <li class="flex items-center gap-3">
-                            <img src="images/project.webp"
-                                 alt=""
-                                 aria-hidden="true"
-                                 width="40"
-                                 height="40"
-                                 class="h-10 w-10 object-cover dark:bg-gray-100">
-                            <span>Netwerken</span>
-                        </li>
-
-                        <li class="flex items-center gap-3">
-                            <img src="images/project.webp"
-                                 alt=""
-                                 aria-hidden="true"
-                                 width="40"
-                                 height="40"
-                                 class="h-10 w-10 object-cover dark:bg-gray-100">
-                            <span>Systeembeheer</span>
-                        </li>
-
-                        <li class="flex items-center gap-3">
-                            <img src="images/project.webp"
-                                 alt=""
-                                 aria-hidden="true"
-                                 width="40"
-                                 height="40"
-                                 class="h-10 w-10 object-cover dark:bg-gray-100">
-                            <span>Cybersecurity</span>
-                        </li>
-
-                        <li class="flex items-center gap-3">
-                            <img src="images/project.webp"
-                                 alt=""
-                                 aria-hidden="true"
-                                 width="40"
-                                 height="40"
-                                 class="h-10 w-10 object-cover dark:bg-gray-100">
-                            <span>Automatisatie</span>
-                        </li>
+                    <h2 class="font-bold">Snel navigeren</h2>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="index.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Home</a></li>
+                        <li><a href="contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Contact</a></li>
                     </ul>
-
                 </section>
 
             </aside>

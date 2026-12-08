@@ -24,9 +24,14 @@ fetch("json/projecten.json")
         for (const project of projecten) {
             const kaart = sjabloon.content.cloneNode(true);
 
-            const afbeelding = kaart.querySelector(".project-afbeelding");
-            afbeelding.src = project.afbeelding;
-            afbeelding.alt = project.alt;
+            const afbeeldingLicht = kaart.querySelector(".project-afbeelding-light");
+            const afbeeldingDonker = kaart.querySelector(".project-afbeelding-dark");
+
+            afbeeldingLicht.src = project.afbeelding;
+            afbeeldingLicht.alt = project.alt;
+
+            afbeeldingDonker.src = project.afbeeldingDonker || project.afbeelding;
+            afbeeldingDonker.alt = project.alt;
 
             kaart.querySelector(".project-titel").textContent = project.titel;
             kaart.querySelector(".project-samenvatting").textContent = project.samenvatting;
