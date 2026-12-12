@@ -7,8 +7,13 @@
     <meta name="description" content="Voor de WebWiz-opdracht werkte ik een netwerkopstelling uit in Packet Tracer. Bekijk mijn uitwerking van deze schoolopdracht.">
     <link rel="stylesheet" href="../css/tailwind.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <meta name="theme-color" content="#0B1020">
     <script src="../js/menu.js" defer></script>
     <script src="../js/dark-mode.js" defer></script>
+    <script src="../js/script.js" defer></script>
 </head>
 <body class="dark:bg-gray-900 dark:text-gray-100">
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus:bg-gray-600 dark:focus:text-gray-100 dark:focus-visible:outline-blue-100">Ga naar de inhoud</a>
@@ -16,76 +21,39 @@
 
 <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between dark:border-gray-600">
 
-    <a href="../index.html"
-       class="site-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100"
-       aria-label="Home">
+    <a href="../index.html" class="site-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100" aria-label="Home">
         <img src="../images/logo-header-light.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-light">
         <img src="../images/logo-header-dark.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-dark">
     </a>
 
     <div class="flex items-center justify-self-end gap-2 md:order-3">
-        <button type="button"
-                id="modus-knop"
-                aria-label="Wissel tussen lichte en donkere modus"
-                class="flex h-10 w-10 items-center justify-center cursor-pointer rounded border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100">
-            <svg id="maan-icoon"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 class="h-5 w-5"
-                 aria-hidden="true">
-                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>
+        <button type="button" id="modus-knop" aria-label="Wissel tussen lichte en donkere modus" class="flex h-10 w-10 items-center justify-center cursor-pointer rounded border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100">
+            <svg id="maan-icoon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
             </svg>
-            <svg id="zon-icoon"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 class="hidden h-5 w-5"
-                 aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            <svg id="zon-icoon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
             </svg>
         </button>
 
-        <button type="button"
-                id="menu-toggle"
-                aria-expanded="false"
-                aria-controls="hoofdnavigatie"
-                class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden dark:border-gray-600 dark:focus-visible:outline-blue-100">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 class="h-5 w-5"
-                 aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h16"/>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="hoofdnavigatie" class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden dark:border-gray-600 dark:focus-visible:outline-blue-100">
+            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
             <span class="sr-only">Menu openen of sluiten</span>
         </button>
     </div>
 
-    <nav id="hoofdnavigatie"
-         aria-label="Hoofdnavigatie"
-         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block md:order-2">
+    <nav id="hoofdnavigatie" aria-label="Hoofdnavigatie" class="col-span-2 hidden md:col-span-1 md:ml-auto md:block md:order-2">
         <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
             <li>
-                <a href="../index.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
+                <a href="../index.html" class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Home
                 </a>
             </li>
                         <li class="portfolio-menu">
-                <a href="../portfolio.html" aria-current="page"
-                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100">
+                <a href="../portfolio.html" aria-current="page" class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100">
                     Portfolio
                 </a>
                 <ul class="portfolio-dropdown" aria-label="Projectpagina's">
@@ -98,8 +66,7 @@
                 </ul>
             </li>
             <li>
-                <a href="../contact.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
+                <a href="../contact.html" class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Contact
                 </a>
             </li>
@@ -110,33 +77,72 @@
         <div class="grid grid-cols-1 gap-8 py-8 lg:grid-cols-3">
 
             <main id="inhoud" class="lg:col-span-2">
-
-                <section class="flex flex-col gap-6 py-2">
-                    <div class="flex flex-col gap-3">
-                        <p class="text-sm">
-                            <a href="../portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Portfolio</a> / WebWiz-opdracht
-                        </p>
-                        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">WebWiz-opdracht</h1>
-                        <p>
-                            Voor deze schoolopdracht heb ik de netwerkopstelling voor WebWiz
-                            uitgewerkt in Packet Tracer. Op deze pagina toon ik mijn uitwerking
-                            van de opdracht.
-                        </p>
-                    </div>
-
-                    <figure class="flex w-full flex-col gap-2">
-                        <img src="../images/webwiz.webp"
-                             alt="Overzicht van de WebWiz-opdracht in Packet Tracer"
-                             width="1000"
-                             height="700"
-                             class="h-auto w-full rounded-lg object-contain">
-                        <figcaption class="text-sm text-gray-500 dark:text-gray-400">
-                            Overzicht van mijn uitgewerkte WebWiz-opdracht.
-                        </figcaption>
-                    </figure>
+                <section class="flex flex-col gap-3 py-2">
+                    <p class="text-sm">
+                        <a href="../portfolio.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Portfolio</a> / WebWiz-opdracht
+                    </p>
+                    <h1 class="text-3xl font-bold tracking-tight md:text-4xl">WebWiz-opdracht</h1>
+                    <p>
+                        Voor dit project heb ik in Cisco Packet Tracer een netwerkopstelling ontworpen voor de fictieve firma WebWiz. Het bedrijf verhuist naar nieuwe kantoren en heeft een betrouwbaar netwerk nodig waarop alle medewerkers hun toestellen kunnen aansluiten.
+                    </p>
+                    <p>
+                        Bij het ontwerpen heb ik rekening gehouden met 24 werkplekken, verschillende desktops en laptops, VoIP-telefoons en zes netwerkprinters. Daarnaast heb ik zes access points voorzien om draadloze netwerkverbindingen op de verdieping mogelijk te maken. De vaste laptops moeten zowel via een netwerkkabel als via wifi kunnen verbinden, terwijl de uitleenlaptops draadloos werken.
+                    </p>
+                    <p>
+                        Ook heb ik aandacht besteed aan de fysieke netwerkinfrastructuur. Ik heb onder andere wall mounts, patchpanelen, switches en andere netwerkaansluitingen voorzien. De netwerkbekabeling verbindt de verschillende werkplekken en apparaten met de centrale apparatuur in het rack.
+                    </p>
+                    <p>
+                        Het doel van dit project was om een overzichtelijke en goed georganiseerde netwerkopstelling te maken die voldoet aan de behoeften van WebWiz en mogelijkheden biedt voor toekomstige uitbreidingen.
+                    </p>
                 </section>
 
-</main>
+                <section aria-labelledby="onderdelen-titel" class="flex flex-col gap-4 border-t border-gray-200 py-6 dark:border-gray-600">
+                    <h2 id="onderdelen-titel" class="text-xl font-bold">Gebruikte onderdelen</h2>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                        <article class="flex flex-col items-center gap-2 text-center">
+                            <img src="../images/netwerk.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-light h-10 w-10">
+                            <img src="../images/netwerk-dark.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-dark h-10 w-10">
+                            <h3 class="font-bold">Werkplekken</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">24 werkplekken met computers en VoIP-telefoons.</p>
+                        </article>
+                        <article class="flex flex-col items-center gap-2 text-center">
+                            <img src="../images/server.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-light h-10 w-10">
+                            <img src="../images/server-dark.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-dark h-10 w-10">
+                            <h3 class="font-bold">Serverkast</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Twee servers en de centrale netwerkapparatuur.</p>
+                        </article>
+                        <article class="flex flex-col items-center gap-2 text-center">
+                            <img src="../images/hardware.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-light h-10 w-10">
+                            <img src="../images/hardware-dark.webp" alt="" aria-hidden="true" width="80" height="80" class="skill-icon-dark h-10 w-10">
+                            <h3 class="font-bold">Netwerkapparatuur</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Zes access points en zes netwerkprinters.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section aria-labelledby="slideshow-titel" class="flex flex-col gap-3 py-6">
+                    <h2 id="slideshow-titel" class="text-xl font-bold">WebWiz in beeld</h2>
+                    <div tabindex="0" role="region" aria-label="Schermafbeeldingen van mijn WebWiz-opdracht" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-lg border border-gray-300 motion-reduce:scroll-auto dark:border-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">
+                        <figure id="dia-1" class="w-full shrink-0 snap-center">
+                            <img src="../images/webwiz-overzicht.webp" alt="Grondplan van de WebWiz-kantoorverdieping met werkplekken, wall mounts en access points in Cisco Packet Tracer" width="1520" height="938" class="h-auto w-full">
+                            <figcaption class="p-3 text-sm text-gray-600 dark:text-gray-300">Dia 1 van 3: overzicht van de kantoorverdieping en de netwerkopstelling.</figcaption>
+                        </figure>
+                        <figure id="dia-2" class="w-full shrink-0 snap-center">
+                            <img src="../images/webwiz-serverkast.webp" alt="Fysieke weergave van de centrale serverkast met patchpanelen, router en servers in Packet Tracer" loading="lazy" width="1536" height="645" class="h-auto w-full">
+                            <figcaption class="p-3 text-sm text-gray-600 dark:text-gray-300">Dia 2 van 3: de fysieke opstelling van de centrale serverkast.</figcaption>
+                        </figure>
+                        <figure id="dia-3" class="w-full shrink-0 snap-center">
+                            <img src="../images/webwiz-aankooplijst.webp" alt="Aankooplijst voor het gestructureerde bekabelde netwerk van WebWiz met materialen, aantallen en prijzen" loading="lazy" width="1536" height="620" class="h-auto w-full">
+                            <figcaption class="p-3 text-sm text-gray-600 dark:text-gray-300">Dia 3 van 3: de aankooplijst met de gekozen netwerkcomponenten en bekabeling.</figcaption>
+                        </figure>
+                    </div>
+                    <nav aria-label="Kies een afbeelding" class="flex justify-center gap-2">
+                        <a href="#dia-1" class="flex size-10 items-center justify-center rounded-full bg-gray-200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100"><span class="sr-only">Dia </span>1</a>
+                        <a href="#dia-2" class="flex size-10 items-center justify-center rounded-full bg-gray-200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100"><span class="sr-only">Dia </span>2</a>
+                        <a href="#dia-3" class="flex size-10 items-center justify-center rounded-full bg--200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100"><span class="sr-only">Dia </span>3</a>
+                    </nav>
+                </section>
+            </main>
 
             <aside class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
 
@@ -145,13 +151,7 @@
                     <h2 class="font-bold">Daniel Belozertsev</h2>
                     <p class="text-sm">STUDENT SNB</p>
                     <p>
-                     Voor dit project heb ik in Cisco Packet Tracer een netwerkopstelling ontworpen voor de fictieve firma WebWiz. Het bedrijf verhuist naar nieuwe kantoren en heeft een betrouwbaar netwerk nodig waarop alle medewerkers hun toestellen kunnen aansluiten.
-
-                    Bij het ontwerpen heb ik rekening gehouden met 24 werkplekken, verschillende desktops en laptops, VoIP-telefoons en zes netwerkprinters. Daarnaast heb ik zes access points voorzien om draadloze netwerkverbindingen op de verdieping mogelijk te maken. De vaste laptops moeten zowel via een netwerkkabel als via wifi kunnen verbinden, terwijl de uitleenlaptops draadloos werken.
-
-                    Ook heb ik aandacht besteed aan de fysieke netwerkinfrastructuur. Ik heb onder andere wall mounts, patchpanelen, switches en andere netwerkaansluitingen voorzien. De netwerkbekabeling verbindt de verschillende werkplekken en apparaten met de centrale apparatuur in het rack.
-
-                    Het doel van dit project was om een overzichtelijke en goed georganiseerde netwerkopstelling te maken die voldoet aan de behoeften van WebWiz en mogelijkheden biedt voor toekomstige uitbreidingen.
+                    Ik ben een gemotiveerde student die graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken. Met mijn opleiding wil ik mijn kennis verder uitbreiden en stap voor stap meer ervaring opdoen binnen de IT-sector. graag bezig is met technologie en IT. Vooral hardware, computernetwerken en cybersecurity vind ik interessant. Ik leer graag door zelf dingen uit te proberen en nieuwe technieken te ontdekken.
                     </p>
                 </section>
 
@@ -183,7 +183,7 @@
 
         <footer class="flex flex-col gap-2 border-t border-gray-200 py-4 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between dark:border-gray-600 dark:text-gray-300">
             <p>Daniel Belozertsev | <a href="../contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Contact</a></p>
-            <p>&copy; 2026</p>
+            <p>&copy; <span data-jaar>2026</span></p>
         </footer>
 
     </div>

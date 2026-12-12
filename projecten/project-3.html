@@ -7,8 +7,13 @@
     <meta name="description" content="Projectpagina 3 van Daniel Belozertsev. De nieuwste projecten komen weldra online.">
     <link rel="stylesheet" href="../css/tailwind.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <meta name="theme-color" content="#0B1020">
     <script src="../js/menu.js" defer></script>
     <script src="../js/dark-mode.js" defer></script>
+    <script src="../js/script.js" defer></script>
 </head>
 <body class="dark:bg-gray-900 dark:text-gray-100">
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus:bg-gray-600 dark:focus:text-gray-100 dark:focus-visible:outline-blue-100">Ga naar de inhoud</a>
@@ -16,76 +21,39 @@
 
 <header class="grid grid-cols-2 gap-3 py-4 border-b border-gray-200 md:flex md:items-center md:justify-between dark:border-gray-600">
 
-    <a href="../index.html"
-       class="site-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100"
-       aria-label="Home">
+    <a href="../index.html" class="site-brand-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100" aria-label="Home">
         <img src="../images/logo-header-light.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-light">
         <img src="../images/logo-header-dark.svg" alt="" aria-hidden="true" width="960" height="485" class="site-brand-logo site-brand-logo-dark">
     </a>
 
     <div class="flex items-center justify-self-end gap-2 md:order-3">
-        <button type="button"
-                id="modus-knop"
-                aria-label="Wissel tussen lichte en donkere modus"
-                class="flex h-10 w-10 items-center justify-center cursor-pointer rounded border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100">
-            <svg id="maan-icoon"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 class="h-5 w-5"
-                 aria-hidden="true">
-                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>
+        <button type="button" id="modus-knop" aria-label="Wissel tussen lichte en donkere modus" class="flex h-10 w-10 items-center justify-center cursor-pointer rounded border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-100 dark:hover:bg-gray-500 dark:focus-visible:outline-blue-100">
+            <svg id="maan-icoon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
             </svg>
-            <svg id="zon-icoon"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 class="hidden h-5 w-5"
-                 aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            <svg id="zon-icoon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
             </svg>
         </button>
 
-        <button type="button"
-                id="menu-toggle"
-                aria-expanded="false"
-                aria-controls="hoofdnavigatie"
-                class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden dark:border-gray-600 dark:focus-visible:outline-blue-100">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 class="h-5 w-5"
-                 aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h16"/>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="hoofdnavigatie" class="justify-self-end cursor-pointer border border-gray-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 md:hidden dark:border-gray-600 dark:focus-visible:outline-blue-100">
+            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
             <span class="sr-only">Menu openen of sluiten</span>
         </button>
     </div>
 
-    <nav id="hoofdnavigatie"
-         aria-label="Hoofdnavigatie"
-         class="col-span-2 hidden md:col-span-1 md:ml-auto md:block md:order-2">
+    <nav id="hoofdnavigatie" aria-label="Hoofdnavigatie" class="col-span-2 hidden md:col-span-1 md:ml-auto md:block md:order-2">
         <ul class="flex flex-col gap-1 md:flex-row md:gap-2">
             <li>
-                <a href="../index.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
+                <a href="../index.html" class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Home
                 </a>
             </li>
                         <li class="portfolio-menu">
-                <a href="../portfolio.html" aria-current="page"
-                   class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100">
+                <a href="../portfolio.html" aria-current="page" class="block rounded bg-blue-100 px-3 py-2 font-semibold text-blue-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-gray-600 dark:text-gray-100 dark:focus-visible:outline-blue-100">
                     Portfolio
                 </a>
                 <ul class="portfolio-dropdown" aria-label="Projectpagina's">
@@ -98,8 +66,7 @@
                 </ul>
             </li>
             <li>
-                <a href="../contact.html"
-                   class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
+                <a href="../contact.html" class="block rounded px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:bg-gray-600 dark:focus-visible:outline-blue-100">
                     Contact
                 </a>
             </li>
@@ -154,7 +121,7 @@
 
         <footer class="flex flex-col gap-2 border-t border-gray-200 py-4 text-sm text-gray-600 sm:flex-row sm:items-center sm:justify-between dark:border-gray-600 dark:text-gray-300">
             <p>Daniel Belozertsev | <a href="../contact.html" class="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-100">Contact</a></p>
-            <p>&copy; 2026</p>
+            <p>&copy; <span data-jaar>2026</span></p>
         </footer>
 
     </div>
