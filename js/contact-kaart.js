@@ -23,7 +23,6 @@ const logoIcon = L.icon({
     iconUrl: "images/logo.svg",
     iconSize: [64, 43],
     iconAnchor: [32, 22],
-    popupAnchor: [0, -22]
 });
 
 L.marker(nijlenCentrum, {
