@@ -4,6 +4,7 @@ const foutMelding = document.querySelector("#projecten-fout");
 const projectenLijst = document.querySelector("#projecten-lijst");
 const sjabloon = document.querySelector("#project-template");
 
+melding.hidden = false;
 fetch("json/projecten.json")
     .then((response) => {
         if (!response.ok) {
@@ -39,6 +40,7 @@ fetch("json/projecten.json")
             const projectLinks = kaart.querySelectorAll(".project-link");
             for (const link of projectLinks) {
                 link.href = project.link;
+                link.setAttribute("aria-label", "Bekijk project " + project.titel);
             }
 
             projectenLijst.append(kaart);

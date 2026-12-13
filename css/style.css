@@ -12,15 +12,18 @@
     --color-blue-700: #4F8CFF;
     --color-blue-800: #0B1020;
     --color-white: #F5F7FA;
+    --color-gray-800: #1F2937;
+    --rand-donker: #475569;
+    --focus-donker: #93C5FD;
 }
 
 body {
-    background-color: #F5F7FA;
-    color: #0B1020;
+    background-color: var(--color-white);
+    color: var(--color-gray-900);
 }
 html.dark body {
-    background-color: #0B1020;
-    color: #F5F7FA;
+    background-color: var(--color-gray-900);
+    color: var(--color-white);
 }
 
 body > div.max-w-6xl {
@@ -55,9 +58,9 @@ body > div.max-w-6xl > .grid > aside {
     margin: 0;
     padding: 0.35rem;
     list-style: none;
-    background: #F5F7FA;
-    color: #0B1020;
-    border: 1px solid #DCE4F0;
+    background: var(--color-white);
+    color: var(--color-gray-900);
+    border: 1px solid var(--color-gray-200);
     border-radius: 0.5rem;
     box-shadow: 0 0.5rem 1.25rem rgb(11 16 32 / 14%);
 }
@@ -71,40 +74,39 @@ body > div.max-w-6xl > .grid > aside {
     display: block;
     padding: 0.55rem 0.75rem;
     border-radius: 0.35rem;
-    color: #0B1020;
+    color: var(--color-gray-900);
     text-decoration: none;
     white-space: nowrap;
 }
 
 .portfolio-dropdown a:hover,
 .portfolio-dropdown a:focus-visible {
-    background: #EAF0FA;
-    outline: none;
+    background: var(--color-gray-100);
 }
 
 .portfolio-dropdown a:focus-visible {
-    outline: 2px solid #4F8CFF;
+    outline: 2px solid var(--color-gray-700);
     outline-offset: 2px;
 }
 
 html.dark .portfolio-dropdown {
-    background: #1F2937;
-    color: #F5F7FA;
-    border-color: #475569;
+    background: var(--color-gray-800);
+    color: var(--color-white);
+    border-color: var(--rand-donker);
     box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 30%);
 }
 
 html.dark .portfolio-dropdown a {
-    color: #F5F7FA;
+    color: var(--color-white);
 }
 
 html.dark .portfolio-dropdown a:hover,
 html.dark .portfolio-dropdown a:focus-visible {
-    background: #334155;
+    background: var(--color-gray-600);
 }
 
 html.dark .portfolio-dropdown a:focus-visible {
-    outline-color: #93C5FD;
+    outline-color: var(--focus-donker);
 }
 
 
@@ -115,11 +117,11 @@ html.dark .portfolio-dropdown a:focus-visible {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 1px solid #0B1020;
+    border: 1px solid var(--color-gray-900);
 }
 
 html.dark .site-brand-link {
-    border-color: #CCD5E1;
+    border-color: var(--color-gray-300);
 }
 
 .site-brand-logo {
@@ -154,4 +156,49 @@ html.dark .project-afbeelding-dark {
 .skill-icon-light,
 .skill-icon-dark {
     object-fit: contain;
+}
+
+.portfolio-menu.gesloten > .portfolio-dropdown {
+    display: none;
+}
+
+.portfolio-dropdown a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.dia-knop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    font-weight: bold;
+    background: var(--color-gray-900);
+    color: var(--color-white);
+}
+
+html.dark .dia-knop {
+    background: var(--color-white);
+    color: var(--color-gray-900);
+}
+
+.dia-knop:hover,
+html.dark .dia-knop:hover {
+    background: var(--color-gray-700);
+    color: var(--color-gray-900);
+}
+
+.dia-knop:focus-visible {
+    outline: 3px solid var(--color-gray-700);
+    outline-offset: 3px;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--rand-donker);
+}
+
+html.dark input::placeholder, html.dark textarea::placeholder {
+    color: var(--color-gray-100);
 }
